@@ -1,55 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- This tells the browser what character set to use and how to scale on mobile -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- The title appears in the browser tab -->
     <title>Hello, Botcamp!</title>
-
-    <!-- Load the "Inter" font from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-
-    <!-- Link our stylesheet — this controls how everything LOOKS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- The main card that holds all our content -->
     <main class="card">
-
-        <!-- A decorative glow behind the card -->
         <div class="glow"></div>
 
-        <!-- The big heading -->
-        <h1 id="heading">Hello, Botcamp!</h1>
+        <h1 id="heading">Hello, World!</h1>
 
-        <!-- A subtitle underneath -->
-        <p class="subtitle">Your first real website</p>
+        <p class="subtitle">Welcome to AI Bot Camp</p>
 
-        <!-- A short description -->
         <p class="description">
-            This entire page is built with just <strong>3 files</strong>:
-            HTML for structure, CSS for style, and JavaScript for interaction.
-            That's all it takes.
+            This is the <strong>Build It Yourself</strong> course demo.
+            You're looking at a real website built with just <strong>3 files</strong>:
+            HTML, CSS, and JavaScript. That's all it takes.
         </p>
 
-        <!-- The button that triggers our JavaScript magic -->
+        <a href="https://ai-botcamp.damri.org/" class="course-link" target="_blank" rel="noopener">
+            Visit the Course Website &rarr;
+        </a>
+
         <button id="magic-button">Click Me!</button>
 
-        <!-- The file badges at the bottom -->
         <div class="file-badges">
             <span class="badge html">index.html</span>
             <span class="badge css">style.css</span>
             <span class="badge js">script.js</span>
         </div>
-
     </main>
 
-    <!-- Link our JavaScript — this controls BEHAVIOR (what happens when you interact) -->
     <script src="script.js"></script>
 </body>
 </html>

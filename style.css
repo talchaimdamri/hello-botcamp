@@ -137,6 +137,22 @@ button:active {
         0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+/* ---------- Course Link ---------- */
+.course-link {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #A78BFA;
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+.course-link:hover {
+    color: #C4B5FD;
+    text-decoration: underline;
+}
+
 /* ---------- File Badges ---------- */
 /* The little labels at the bottom showing the 3 files */
 .file-badges {
