@@ -1,0 +1,233 @@
+/* ==============================================
+   style.css — Controls how everything LOOKS
+   ==============================================
+   CSS = "Cascading Style Sheets"
+   It tells the browser: colors, sizes, spacing,
+   animations, and layout of every element.
+   ============================================== */
+
+/* ---------- Reset & Base ---------- */
+/* Remove default browser spacing so we start clean */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* The page itself: dark background, centered content, Inter font */
+body {
+    background: #0A0A0B;
+    color: #E8E8EC;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;                /* full viewport height */
+    display: flex;                    /* flexbox = easy centering */
+    align-items: center;             /* vertical center */
+    justify-content: center;         /* horizontal center */
+    overflow: hidden;                /* hide anything that goes off-screen */
+}
+
+/* ---------- The Main Card ---------- */
+/* A glassmorphism card — semi-transparent with a blurred background */
+.card {
+    position: relative;
+    text-align: center;
+    padding: 3.5rem 3rem;
+    max-width: 520px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.04);   /* barely visible white */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);              /* the "glass" blur effect */
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1;
+}
+
+/* ---------- Decorative Glow ---------- */
+/* A soft purple/blue glow behind the card */
+.glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.25), transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;            /* clicks go through it */
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* A subtle breathing animation for the glow */
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* ---------- Typography ---------- */
+/* The big heading */
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    /* A gradient that shifts from white to light purple */
+    background: linear-gradient(135deg, #FFFFFF 30%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* Smooth transition for when JavaScript changes the text */
+    transition: transform 0.3s ease;
+}
+
+/* The subtitle line */
+.subtitle {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: rgba(167, 139, 250, 0.85);   /* soft purple */
+    margin-bottom: 1.25rem;
+}
+
+/* The description paragraph */
+.description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(232, 232, 236, 0.6);
+    margin-bottom: 2rem;
+}
+
+.description strong {
+    color: rgba(232, 232, 236, 0.9);
+}
+
+/* ---------- The Button ---------- */
+button {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 0.85rem 2.4rem;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #fff;
+    /* A purple gradient background */
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    /* The glow shadow under the button */
+    box-shadow:
+        0 0 20px rgba(124, 58, 237, 0.4),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+    /* Smooth transitions for hover effects */
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    margin-bottom: 2rem;
+}
+
+/* When you hover the mouse over the button */
+button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        0 0 30px rgba(124, 58, 237, 0.6),
+        0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* When you press the button down */
+button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow:
+        0 0 12px rgba(124, 58, 237, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- File Badges ---------- */
+/* The little labels at the bottom showing the 3 files */
+.file-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Each file type gets its own accent color */
+.badge.html { background: rgba(234, 88, 12, 0.15); color: #FB923C; }
+.badge.css  { background: rgba(59, 130, 246, 0.15); color: #60A5FA; }
+.badge.js   { background: rgba(250, 204, 21, 0.15); color: #FDE047; }
+
+/* ---------- Confetti Particles ---------- */
+/* These are created by JavaScript when you click the button */
+.particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    animation: particle-fall linear forwards;
+}
+
+/* The particle flies up, drifts sideways, then falls with gravity */
+@keyframes particle-fall {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(var(--drift-x), var(--peak-y)) scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--end-x), var(--end-y)) scale(0.3) rotate(360deg);
+    }
+}
+
+/* ---------- Victory State ---------- */
+/* When JavaScript adds the "celebrate" class, the heading bounces */
+h1.celebrate {
+    animation: heading-bounce 0.6s ease;
+}
+
+@keyframes heading-bounce {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.12); }
+    60%  { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* When celebrating, the glow shifts to a warmer color */
+.glow.celebrate {
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.25), rgba(124, 58, 237, 0.15), transparent 70%);
+    transition: background 0.5s ease;
+}
+
+/* ---------- Mobile Responsive ---------- */
+/* On smaller screens, reduce sizes so it fits nicely */
+@media (max-width: 480px) {
+    .card {
+        padding: 2.5rem 1.8rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .description {
+        font-size: 0.88rem;
+    }
+
+    button {
+        padding: 0.75rem 2rem;
+        font-size: 0.95rem;
+    }
+}
